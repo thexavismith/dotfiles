@@ -55,11 +55,22 @@ The zsh bootstrap (`zsh/zshrc.symlink`) dynamically sources all `.zsh` files acr
 
 ### Commit Conventions
 
-Uses Angular conventional commits enforced by commitlint + Husky. Semantic-release auto-generates versions and changelogs:
-- `feat:` → minor release
-- `fix:` → patch release
-- `docs:`, `refactor:` → patch release
+Uses Angular conventional commits, enforced by commitlint + Husky. Allowed types: `build`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test` (not `chore`).
 
 ### Local Git Config
 
 Git user name/email are not stored in `git/gitconfig.symlink`. They live in `~/.gitconfig.local`, sourced via the `[include]` directive. Use `git/gitconfig.local.symlink.example` as a template.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `thexavismith/dotfiles`, using the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
