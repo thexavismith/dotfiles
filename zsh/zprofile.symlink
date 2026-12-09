@@ -22,3 +22,5 @@ autoload -U compinit
 compinit
 
 unset config_files
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
