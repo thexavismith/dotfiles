@@ -55,10 +55,7 @@ The zsh bootstrap (`zsh/zshrc.symlink`) dynamically sources all `.zsh` files acr
 
 ### Commit Conventions
 
-Uses Angular conventional commits enforced by commitlint + Husky. Semantic-release auto-generates versions and changelogs:
-- `feat:` → minor release
-- `fix:` → patch release
-- `docs:`, `refactor:` → patch release
+Uses Angular conventional commits, enforced by commitlint + Husky. Allowed types: `build`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test` (not `chore`).
 
 ### Local Git Config
 
