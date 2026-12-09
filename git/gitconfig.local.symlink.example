@@ -1,3 +1,4 @@
 [user]
   name = AUTHORNAME
   email = AUTHOREMAIL
+  signingkey = GPGKEYID

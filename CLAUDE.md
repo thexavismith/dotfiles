@@ -59,7 +59,11 @@ Uses Angular conventional commits, enforced by commitlint + Husky. Allowed types
 
 ### Local Git Config
 
-Git user name/email are not stored in `git/gitconfig.symlink`. They live in `~/.gitconfig.local`, sourced via the `[include]` directive. Use `git/gitconfig.local.symlink.example` as a template.
+Git user name/email and `signingkey` are not stored in `git/gitconfig.symlink`. They live in `~/.gitconfig.local`, sourced via the `[include]` directive. Use `git/gitconfig.local.symlink.example` as a template. Commits are GPG-signed, and the signing key must carry the commit email as an identity (and GitHub needs that email verified) or commits show as unverified.
+
+### Branches
+
+Work on `develop`, which is also the GitHub default branch. `default` is the stable branch that PRs from `develop` merge into.
 
 ## Agent skills
 
