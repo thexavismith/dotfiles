@@ -135,6 +135,23 @@ install_dotfiles () {
     dst="$HOME/.$(basename "${src%.*}")"
     link_file "$src" "$dst"
   done
+
+  # *.symlinks directories: each child is linked individually into a
+  # directory under $HOME, so the target directory can be shared with other
+  # tools. Dots in the name become slashes:
+  #   claude/claude.skills.symlinks/foo -> ~/.claude/skills/foo
+  for dir in $(find -H "$DOTFILES_ROOT" -maxdepth 2 -type d -name '*.symlinks' -not -path '*.git*')
+  do
+    name=$(basename "${dir%.*}")
+    dst_dir="$HOME/.$(echo "$name" | tr . /)"
+    mkdir -p "$dst_dir"
+
+    for src in "$dir"/*
+    do
+      [ -e "$src" ] || continue
+      link_file "$src" "$dst_dir/$(basename "$src")"
+    done
+  done
 }
 
 setup_gitconfig

@@ -33,6 +33,8 @@ The zsh bootstrap (`zsh/zshrc.symlink`) dynamically sources all `.zsh` files acr
 
 `*.symlink` files are linked to `$HOME` by `script/bootstrap`, stripping the `.symlink` extension (e.g. `git/gitconfig.symlink` → `~/.gitconfig`).
 
+`*.symlinks` directories (plural) link each child individually into a directory under `$HOME`, for directories shared with other tools. Dots in the directory name become slashes (e.g. `claude/claude.skills.symlinks/foo` → `~/.claude/skills/foo`).
+
 `install.sh` files within any topic directory are discovered and executed by `script/install`.
 
 ### Adding a New Tool/Topic
@@ -51,6 +53,7 @@ The zsh bootstrap (`zsh/zshrc.symlink`) dynamically sources all `.zsh` files acr
 - **`macos/`** — `defaults write` settings for Finder, Dock, screenshots, etc.
 - **`system/`** — PATH, editor, GPG TTY, terminal `z` integration
 - **`fnm/`** — Fast Node Manager init with recursive `.nvmrc` detection
+- **`claude/`** — Personal Claude Code skills in `claude/claude.skills.symlinks/<name>/SKILL.md`, linked into `~/.claude/skills/` one by one by `script/bootstrap`.
 - **`bin/`** — Scripts added to `$PATH` (e.g. `dot` maintenance script)
 
 ### Commit Conventions
