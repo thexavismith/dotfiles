@@ -66,7 +66,7 @@ Git user name/email and `signingkey` are not stored in `git/gitconfig.symlink`. 
 
 ### Branches
 
-Work on `develop`, which is also the GitHub default branch. `default` is the stable branch that PRs from `develop` merge into.
+`trunk` is the default branch. Every GitHub issue gets its own branch and PR, the PR body says `Closes #<n>`, and PRs merge into `trunk`.
 
 ## Agent skills
 
