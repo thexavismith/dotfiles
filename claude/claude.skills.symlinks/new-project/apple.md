@@ -9,6 +9,7 @@ Scaffold the app with XcodeGen: SwiftUI, the chosen platforms, the chosen bundle
 - **Coverage:** `project.yml` sets `ENABLE_CODE_COVERAGE: NO` and `CLANG_COVERAGE_MAPPING: NO` for every target. With coverage on, binaries write a stray `default.profraw` into their working directory.
 - **Logic** lives in a local Swift package, `Packages/<Name>Core`, with its own tests, so `swift test` covers it without a simulator.
 - **Checks in order:** `xcodegen generate`, `swift format lint --strict --recursive`, `swiftlint --strict`, `swift test` in the package, then `xcodebuild test` for the iPhone app on the newest available iPhone simulator (`xcrun simctl list devices available`).
+- **Lint config:** `.swiftlint.yml` disables `trailing_comma` and excludes `build` and `.build`. `swift format` adds trailing commas and SwiftLint's default rule rejects them, so without this `verify` fails on the first scaffold.
 - **Mac app:** `xcodebuild build`. A hosted macOS test launches the app on screen and XCUITest on macOS drives the real desktop, so Mac behaviour is tested through the package.
 - **Simulator:** boot with `xcrun simctl boot`, shut down with `xcrun simctl shutdown` when the run ends. Simulator.app stays closed, so no window appears.
 - **UI tests** run on the iPhone simulator.
