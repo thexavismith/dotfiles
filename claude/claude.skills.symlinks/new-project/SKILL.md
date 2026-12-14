@@ -31,7 +31,7 @@ Done when all are answered.
 In the new directory:
 
 1. `git init -b trunk`.
-2. `.gitignore` for the stack, plus `.DS_Store`. Apple adds `*.xcodeproj`, `.build/`, `DerivedData/` and `xcuserdata/`, since XcodeGen generates the project.
+2. `.gitignore` for the stack, plus `.DS_Store`. Apple adds `*.xcodeproj`, `.build/`, `.swiftpm/`, `build/`, `DerivedData/`, `xcuserdata/`, `Config/Local.xcconfig` and `*.p8`, since XcodeGen generates the project and signing overrides stay local.
 3. `README.md` with the name and a one-line description.
 4. `CLAUDE.md` with these sections (code rules live in `CODING_STANDARDS.md`, step 3):
    - **Overview**
@@ -70,7 +70,7 @@ Give the project one command, `verify`, that exits non-zero on any failure and n
 - **Apple app:** [apple.md](./apple.md)
 - **Other:** no file; tell the user in the report that no `verify` exists.
 
-Add `.github/workflows/verify.yml` running `verify` on `pull_request` and on pushes to `trunk` (`macos-latest` for Apple).
+Add `.github/workflows/verify.yml` running `verify` on `pull_request` and on pushes to `trunk` (`macos-latest` for Apple). Set `permissions: contents: read` and a `timeout-minutes` (15 for Apple) so a hung run can't burn minutes.
 
 Done when `verify` exits 0 on the fresh scaffold, run from a shell where no window opens, and the message `bad message` is rejected by the commit hook.
 
